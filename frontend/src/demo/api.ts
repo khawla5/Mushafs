@@ -8,6 +8,7 @@ import {
   sessionById, sessions, sessionsOf, settings, surahs, templates, userById, users,
   type DemoProject, type DemoSession,
 } from './data';
+import { myRatings, projectRatings, ratingCriteria, staffOverview, userRatings } from './ratings';
 
 export class DemoError extends Error {
   constructor(public status: number, public code: string) { super(code); }
@@ -438,6 +439,16 @@ export async function demoRequest(method: string, rawUrl: string, body?: unknown
       return { users: users.filter((x) => !role || x.roles.includes(role as any)) };
     }
     case path === '/audit': return { entries: auditEntries, total: auditEntries.length };
+    case path === '/ratings/criteria': return ratingCriteria();
+    case path === '/ratings/me': return myRatings(me().id);
+    case path === '/ratings/staff': {
+      if (!isMgmt()) throw new DemoError(403, 'forbidden');
+      return staffOverview();
+    }
+    case seg[0] === 'ratings' && seg[1] === 'users' && seg.length === 3: {
+      if (!isMgmt()) throw new DemoError(403, 'forbidden');
+      return userRatings(num(2));
+    }
     case path === '/attendance': return attendance(q.get('project_id') ? Number(q.get('project_id')) : null, q.get('user_id') ? Number(q.get('user_id')) : null);
     case seg[0] === 'auth' && seg[1] === 'private': {
       const target = seg[2] === 'me' ? me().id : num(2);
@@ -477,6 +488,10 @@ export async function demoRequest(method: string, rawUrl: string, body?: unknown
           { id: 2, reviewer_name: nameOf(8), split_label: 'half', session_from: 31, session_to: 60, submitted: 10, total: 30 },
         ] : [] };
         case 'distributions': return { distributions: distributions.filter((d) => d.project_id === p.id) };
+        case 'ratings': {
+          if (!isMgmt()) throw new DemoError(403, 'forbidden');
+          return projectRatings(p, me().id);
+        }
         default: break;
       }
       break;
