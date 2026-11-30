@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import { Icon } from './Icon';
 
 const PALETTES = {
-  sand: ['#f5e9cc', '#e6cd93', '#c9a35a'],
-  terracotta: ['#efe0c6', '#d4b37c', '#a5803f'],
-  sage: ['#ece6d2', '#cdbf91', '#9e8b55'],
-  mist: ['#efe9df', '#d8cdbb', '#ad9c82'],
+  sand: ['#f8f3ed', '#f1debe', '#ca9f5a'],
+  terracotta: ['#f1debe', '#bf9352', '#af8133'],
+  sage: ['#f0e8db', '#ca9f5a', '#b38c55'],
+  mist: ['#f8f3ed', '#f0e8db', '#b38c55'],
 } as const;
 
 export type KpiTone = keyof typeof PALETTES;
