@@ -15,6 +15,7 @@ import authRoutes from './routes/auth.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import projectRoutes, { productionRoutes } from './routes/projects.routes.js';
 import sessionRoutes from './routes/sessions.routes.js';
+import ratingRoutes from './routes/ratings.routes.js';
 import { ffmpegAvailable } from './services/audio.service.js';
 
 export function createApp() {
@@ -51,7 +52,7 @@ export function createApp() {
 
   app.use('/api/auth', authRoutes);
   const api = express.Router();
-  api.use(adminRoutes, projectRoutes, productionRoutes, sessionRoutes);
+  api.use(adminRoutes, projectRoutes, productionRoutes, sessionRoutes, ratingRoutes);
   app.use('/api', requireAuth, api);
   app.use('/api', notFoundHandler);
 

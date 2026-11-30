@@ -14,7 +14,7 @@ export const en = {
   nav: {
     home: 'My work', projects: 'Projects', dashboard: 'Dashboard', reports: 'Reports', notifications: 'Notifications',
     profile: 'My profile', users: 'Users', settings: 'Settings', note_types: 'Note types', audit: 'Audit log', logout: 'Sign out',
-    admin: 'Administration', attendance: 'Attendance',
+    admin: 'Administration', attendance: 'Attendance', ratings: 'Staff ratings',
   },
   roles: {
     admin: 'Center management', supervisor: 'General supervisor', production_manager: 'Production manager', mujiz: 'Main mujiz',
@@ -74,7 +74,7 @@ export const en = {
   },
   project: {
     overview: 'Overview', sessions: 'Sessions', team: 'Team', recording: 'Recording', quality: 'Quality & mixing', final: 'Final review',
-    distribution: 'Distribution', general_notes: 'General notes', journey: 'Journey', approve: 'Approve project', start: 'Start recording',
+    distribution: 'Distribution', general_notes: 'General notes', journey: 'Journey', ratings: 'Ratings', approve: 'Approve project', start: 'Start recording',
     complete: 'Mark completed', cancel_project: 'Cancel project', approved_msg: 'Project approved. {n} session slots were created.',
     started_msg: 'Recording started. The team has been notified.', confirm_approve: 'Approve this project and create its session slots?',
     confirm_start: 'Start the project? The full team must be assigned.', confirm_complete: 'Mark the project as completed?',
@@ -186,6 +186,7 @@ export const en = {
       project_awaiting_approval: '“{project}” is awaiting approval',
       project_approved: '“{project}” was approved',
       project_started: 'Recording started for “{project}”',
+      rating_received: 'You received a new rating for your work on “{project}”',
       project_started_quality: '“{project}” started – the first session will come for a recording-quality check',
       quality_sample_ready: 'Session {session} is ready for a recording-quality rating',
       quality_not_suitable: 'Recording quality marked “not suitable” on “{project}”',
@@ -215,7 +216,7 @@ export const en = {
     national_id: 'National ID / Iqama', iban: 'IBAN', id_document: 'ID document (PDF/JPG/PNG)', has_document: 'Document on file: {name}',
     no_document: 'No document uploaded.', change_password: 'Change password', current_password: 'Current password', new_password: 'New password',
     preferences: 'Preferences', saved: 'Profile saved.', password_changed: 'Password changed.', show: 'Show', view_document: 'View document',
-    attendance: 'My attendance and excuses',
+    attendance: 'My attendance and excuses', ratings: 'My ratings',
   },
   users: {
     title: 'Users', new: 'New user', password: 'Initial password', reset_password: 'Reset password', created: 'User created.',
@@ -235,6 +236,23 @@ export const en = {
   audit: { title: 'Audit log', action: 'Action', entity: 'Entity', user: 'User', details: 'Details', time: 'Time', ip: 'IP' },
   demo: { title: 'Demo', text: 'Fictional data for preview only — changes are not saved.', view_as: 'View as' },
   dev: { title: 'Developer mode', text: 'Switch user to see each role (development only, changes are saved).', view_as: 'Sign in as', choose: 'Choose a user' },
+  ratings: {
+    title: 'Staff ratings', subtitle: 'Ratings by center management, the general supervisor and the production manager of the team’s work on projects.',
+    rate: 'Rate', edit: 'Edit my rating', delete: 'Delete my rating', confirm_delete: 'Delete your rating of this person?',
+    average: 'Average', count: 'Ratings', projects: 'Projects', last: 'Last rated', none: 'No ratings yet.',
+    not_rated: 'Not rated yet', comment: 'Comment (optional)', by: 'By', saved: 'Rating saved.', deleted: 'Rating deleted.',
+    form_title: 'Rate {name}', all_scores_required: 'Rate every criterion before saving.', per_criterion: 'Average per criterion',
+    history: 'Rating history', mine_hint: 'Management’s ratings of your work on projects.', you: 'You', former: 'Former member',
+    view: 'View history', project: 'Project', role: 'Role', person: 'Name',
+    project_hint: 'Rate everyone who worked on this project. People see their own ratings without the rater’s name.',
+    criteria: {
+      timeliness: 'Timeliness and deadlines', recitation_accuracy: 'Recitation accuracy', voice_performance: 'Voice and performance',
+      corrections_response: 'Response to corrections', decision_speed: 'Speed of rulings', decision_accuracy: 'Accuracy of rulings',
+      cooperation: 'Cooperation and communication', editing_quality: 'Editing quality', corrections_speed: 'Speed of corrections',
+      recording_quality: 'Technical recording quality', note_accuracy: 'Accuracy of notes', note_clarity: 'Clarity and documentation of notes',
+      mixing_quality: 'Mixing quality', quality_checks: 'Accuracy of quality checks',
+    },
+  },
   errors: {
     network_error: 'Cannot reach the server. Check your connection.', validation_failed: 'Please check the highlighted fields.',
     forbidden: 'You do not have permission for this action.', not_found: 'Not found.', unauthorized: 'Please sign in.',
@@ -253,6 +271,7 @@ export const en = {
     cannot_demote_self: 'You cannot deactivate or demote yourself.', reader_cannot_be_team_member: 'The reader cannot also be a team member.',
     personal_data_restricted: 'Personal data is restricted.', session_expired: 'Your session expired. Please sign in again.',
     invalid_credentials: 'Incorrect email or password.', demo_read_only: 'This is a demo copy — changes are not saved.', bad_origin: 'Request blocked.', internal_error: 'Server error. Please try again.',
+    cannot_rate_self: 'You cannot rate yourself.', invalid_scores: 'Rate every criterion from 1 to 5.', not_in_project_role: 'This person did not work in this role on the project.', project_not_ratable: 'Ratings are not possible before approval or after cancellation.',
   },
 };
 

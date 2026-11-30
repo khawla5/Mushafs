@@ -40,7 +40,7 @@ const get = (who, url) => call(who, 'GET', url);
 const post = (who, url, body = {}) => call(who, 'POST', url, body);
 
 const ACCOUNTS = {
-  admin: 'admin', manager: 'manager', mujiz: 'mujiz', tech: 'tech', reader: 'reader',
+  admin: 'admin', supervisor: 'supervisor', manager: 'manager', mujiz: 'mujiz', tech: 'tech', reader: 'reader',
   r1: 'reviewer1', r2: 'reviewer2', r3: 'reviewer3', mixing: 'mixing',
 };
 
@@ -97,11 +97,56 @@ const submit = async (who, sid) => post(who, `/rounds/${(await detail(who, sid))
 const pass = (sid) => post('tech', `/sessions/${sid}/pass`);
 const decide = (noteId, decision, comment = null) => post('mujiz', `/notes/${noteId}/decision`, { decision, comment });
 
+// ------------------------------------------------------------------ staff ratings
+/** [rater, project role, stars per criterion (in the role's criteria order), comment] */
+const RATINGS_A = [
+  ['manager', 'reader', [5, 4, 5, 4], 'أداء متقن والتزام واضح بالمواعيد.'],
+  ['supervisor', 'reader', [4, 4, 5, 4], null],
+  ['manager', 'mujiz', [3, 5, 4, 5], 'الأحكام دقيقة، ويُرجى تسريع البت في الملاحظات.'],
+  ['manager', 'technician', [4, 4, 3, 5], 'تحتاج التصحيحات إلى وقت أقل.'],
+  ['admin', 'technician', [4, 5, 4, 4], null],
+  ['manager', 'reviewer1', [5, 3, 4, 4], 'ملاحظات دقيقة، مع تأخر في بعض الجولات.'],
+  ['manager', 'reviewer2', [4, 4, 4, 5], null],
+];
+const RATINGS_B = [
+  ['manager', 'reader', [5, 5, 5, 5], 'تلاوة ممتازة من أول جلسة.'],
+  ['manager', 'mixing_lead', [5, 4, 4, 5], 'جودة مكساج عالية.'],
+  ['supervisor', 'mixing_lead', [4, 4, 5, 4], null],
+  ['manager', 'reviewer1', [4, 5, 4, 4], null],
+  ['admin', 'technician', [5, 5, 4, 5], 'عمل سريع ومتقن.'],
+];
+
+async function rateProject(pid, plan) {
+  const { members } = await get('manager', `/projects/${pid}/ratings`);
+  for (const [rater, role, stars, comment] of plan) {
+    const m = members.find((x) => x.project_role === role);
+    if (!m) continue;
+    const scores = Object.fromEntries(m.criteria.map((c, i) => [c, stars[i]]));
+    await call(rater, 'PUT', `/projects/${pid}/ratings`, { user_id: m.user_id, project_role: role, scores, comment });
+  }
+}
+
+/** For a database that already has the sample projects: only add the ratings. */
+async function ratingsOnly() {
+  const projects = (await get('manager', '/projects')).projects;
+  const find = (prefix) => projects.find((p) => p.title.startsWith(prefix) && p.title.includes(TAG));
+  const A = find('مصحف الشيخ القارئ');
+  const B = find('تلاوات مختارة');
+  if (!A || !B) {
+    console.error('Sample projects not found. Run "npm run db:sample" on a fresh database first.');
+    process.exit(1);
+  }
+  await rateProject(A.id, RATINGS_A);
+  await rateProject(B.id, RATINGS_B);
+  console.log('Sample ratings added (or updated).');
+}
+
 // ------------------------------------------------------------------ main
 async function main() {
   for (const [key, email] of Object.entries(ACCOUNTS)) {
     await post(key, '/auth/login', { email: `${email}@mushafs.local`, password: PASSWORD });
   }
+  if (process.argv.includes('--ratings-only')) return ratingsOnly();
   const existing = (await get('manager', '/projects')).projects;
   if (existing.some((p) => p.title.includes(TAG))) {
     console.error(`Sample projects already exist (titles containing "${TAG}"). Run "npm run db:reset" first for a clean start.`);
@@ -214,6 +259,11 @@ async function main() {
   })).project;
   await post('admin', `/projects/${D.id}/approve`);
   await post('manager', `/projects/${D.id}/team`, { team_role: 'mujiz', user_id: id('mujiz') });
+
+  // ---------------------------------------------------------------- staff ratings
+  console.log('Ratings) Management rates the team …');
+  await rateProject(A.id, RATINGS_A);
+  await rateProject(B.id, RATINGS_B);
 
   // ---------------------------------------------------------------- overdue alerts (move timers into the past)
   console.log('Alerts) Making some work overdue …');

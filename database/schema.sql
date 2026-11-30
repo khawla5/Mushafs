@@ -659,6 +659,13 @@ CREATE SEQUENCE public.review_rounds_id_seq
 
 ALTER SEQUENCE public.review_rounds_id_seq OWNED BY public.review_rounds.id;
 
+-- Name: schema_migrations; Type: TABLE; Schema: public; Owner: -
+
+CREATE TABLE public.schema_migrations (
+    name text NOT NULL,
+    applied_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
 -- Name: session_events; Type: TABLE; Schema: public; Owner: -
 
 CREATE TABLE public.session_events (
@@ -735,6 +742,37 @@ CREATE TABLE public.sitting_sessions (
     sitting_id bigint NOT NULL,
     session_id bigint NOT NULL
 );
+
+-- Name: staff_ratings; Type: TABLE; Schema: public; Owner: -
+
+CREATE TABLE public.staff_ratings (
+    id bigint NOT NULL,
+    project_id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    project_role text NOT NULL,
+    rated_by bigint NOT NULL,
+    scores jsonb NOT NULL,
+    overall numeric(3,2) NOT NULL,
+    comment text,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT staff_ratings_check CHECK ((user_id <> rated_by)),
+    CONSTRAINT staff_ratings_overall_check CHECK (((overall >= (1)::numeric) AND (overall <= (5)::numeric))),
+    CONSTRAINT staff_ratings_project_role_check CHECK ((project_role = ANY (ARRAY['reader'::text, 'mujiz'::text, 'technician'::text, 'reviewer1'::text, 'reviewer2'::text, 'final_reviewer'::text, 'mixing_lead'::text])))
+);
+
+-- Name: staff_ratings_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+
+CREATE SEQUENCE public.staff_ratings_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+-- Name: staff_ratings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+
+ALTER SEQUENCE public.staff_ratings_id_seq OWNED BY public.staff_ratings.id;
 
 -- Name: stage_timers; Type: TABLE; Schema: public; Owner: -
 
@@ -960,6 +998,10 @@ ALTER TABLE ONLY public.session_events ALTER COLUMN id SET DEFAULT nextval('publ
 
 ALTER TABLE ONLY public.sessions ALTER COLUMN id SET DEFAULT nextval('public.sessions_id_seq'::regclass);
 
+-- Name: staff_ratings id; Type: DEFAULT; Schema: public; Owner: -
+
+ALTER TABLE ONLY public.staff_ratings ALTER COLUMN id SET DEFAULT nextval('public.staff_ratings_id_seq'::regclass);
+
 -- Name: stage_timers id; Type: DEFAULT; Schema: public; Owner: -
 
 ALTER TABLE ONLY public.stage_timers ALTER COLUMN id SET DEFAULT nextval('public.stage_timers_id_seq'::regclass);
@@ -1081,6 +1123,11 @@ ALTER TABLE ONLY public.review_rounds
 ALTER TABLE ONLY public.review_rounds
     ADD CONSTRAINT review_rounds_session_id_round_no_key UNIQUE (session_id, round_no);
 
+-- Name: schema_migrations schema_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+
+ALTER TABLE ONLY public.schema_migrations
+    ADD CONSTRAINT schema_migrations_pkey PRIMARY KEY (name);
+
 -- Name: session_events session_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 
 ALTER TABLE ONLY public.session_events
@@ -1105,6 +1152,16 @@ ALTER TABLE ONLY public.settings
 
 ALTER TABLE ONLY public.sitting_sessions
     ADD CONSTRAINT sitting_sessions_pkey PRIMARY KEY (sitting_id, session_id);
+
+-- Name: staff_ratings staff_ratings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+
+ALTER TABLE ONLY public.staff_ratings
+    ADD CONSTRAINT staff_ratings_pkey PRIMARY KEY (id);
+
+-- Name: staff_ratings staff_ratings_project_id_user_id_project_role_rated_by_key; Type: CONSTRAINT; Schema: public; Owner: -
+
+ALTER TABLE ONLY public.staff_ratings
+    ADD CONSTRAINT staff_ratings_project_id_user_id_project_role_rated_by_key UNIQUE (project_id, user_id, project_role, rated_by);
 
 -- Name: stage_timers stage_timers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 
@@ -1238,6 +1295,14 @@ CREATE INDEX session_events_session_idx ON public.session_events USING btree (se
 -- Name: sessions_project_stage_idx; Type: INDEX; Schema: public; Owner: -
 
 CREATE INDEX sessions_project_stage_idx ON public.sessions USING btree (project_id, stage);
+
+-- Name: staff_ratings_project_idx; Type: INDEX; Schema: public; Owner: -
+
+CREATE INDEX staff_ratings_project_idx ON public.staff_ratings USING btree (project_id);
+
+-- Name: staff_ratings_user_idx; Type: INDEX; Schema: public; Owner: -
+
+CREATE INDEX staff_ratings_user_idx ON public.staff_ratings USING btree (user_id);
 
 -- Name: stage_timers_open_idx; Type: INDEX; Schema: public; Owner: -
 
@@ -1553,6 +1618,21 @@ ALTER TABLE ONLY public.sitting_sessions
 
 ALTER TABLE ONLY public.sitting_sessions
     ADD CONSTRAINT sitting_sessions_sitting_id_fkey FOREIGN KEY (sitting_id) REFERENCES public.recording_sittings(id) ON DELETE CASCADE;
+
+-- Name: staff_ratings staff_ratings_project_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+
+ALTER TABLE ONLY public.staff_ratings
+    ADD CONSTRAINT staff_ratings_project_id_fkey FOREIGN KEY (project_id) REFERENCES public.projects(id) ON DELETE CASCADE;
+
+-- Name: staff_ratings staff_ratings_rated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+
+ALTER TABLE ONLY public.staff_ratings
+    ADD CONSTRAINT staff_ratings_rated_by_fkey FOREIGN KEY (rated_by) REFERENCES public.users(id);
+
+-- Name: staff_ratings staff_ratings_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+
+ALTER TABLE ONLY public.staff_ratings
+    ADD CONSTRAINT staff_ratings_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id);
 
 -- Name: stage_timers stage_timers_assignee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 

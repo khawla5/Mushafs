@@ -4,6 +4,8 @@ import { useI18n } from '../i18n';
 import { api, uploadWithProgress } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useApi } from '../lib/hooks';
+import { RatingSummary } from './StaffRatingsPage';
+import { Stars } from '../components/Stars';
 
 /** RDR-01: ID and IBAN in the app (encrypted), plus preferences, password and my attendance log. */
 export function ProfilePage() {
@@ -11,6 +13,7 @@ export function ProfilePage() {
   const { user, refresh, has } = useAuth();
   const toast = useToast();
   const priv = useApi<any>('/auth/private/me');
+  const ratings = useApi<any>(user && has('reader', 'mujiz', 'technician', 'reviewer', 'mixing_lead') ? '/ratings/me' : null);
   const attendance = useApi<any>(user && has('reader', 'mujiz', 'technician') ? `/attendance?user_id=${user.id}` : null);
   const [nid, setNid] = useState('');
   const [iban, setIban] = useState('');
@@ -141,6 +144,18 @@ export function ProfilePage() {
               )) : <Empty />}
             </div>
           </div>
+        </section>
+      )}
+      {ratings.data && (
+        <section className="card" id="ratings" style={{ marginTop: 16 }}>
+          <div className="card-head">
+            <div>
+              <h2>{t('profile.ratings')}</h2>
+              <p className="muted" style={{ margin: 0 }}>{t('ratings.mine_hint')}</p>
+            </div>
+            {ratings.data.average != null && <Stars value={ratings.data.average} size={18} />}
+          </div>
+          <RatingSummary data={ratings.data} />
         </section>
       )}
     </>

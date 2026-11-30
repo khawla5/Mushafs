@@ -15,23 +15,26 @@ import { FinalTab } from './project/FinalTab';
 import { DistributionTab } from './project/DistributionTab';
 import { GeneralNotesTab } from './project/GeneralNotesTab';
 import { JourneyTab } from './project/JourneyTab';
+import { RatingsTab } from './project/RatingsTab';
 
 export interface ProjectCtx {
   data: any;
   reload: () => Promise<void> | void;
 }
 
-const TABS = ['overview', 'sessions', 'team', 'recording', 'quality', 'final', 'distribution', 'general_notes', 'journey'] as const;
+const TABS = ['overview', 'sessions', 'team', 'recording', 'quality', 'final', 'distribution', 'general_notes', 'journey', 'ratings'] as const;
+const MANAGEMENT_TABS: readonly string[] = ['ratings'];
 type Tab = (typeof TABS)[number];
 
 export function ProjectPage() {
   const { id } = useParams();
   const { t } = useI18n();
-  const { has } = useAuth();
+  const { has, isManagement } = useAuth();
   const toast = useToast();
   const { tick } = useNotifications();
   const [params, setParams] = useSearchParams();
-  const tab = (TABS.includes(params.get('tab') as Tab) ? params.get('tab') : 'overview') as Tab;
+  const visibleTabs = TABS.filter((k) => isManagement || !MANAGEMENT_TABS.includes(k));
+  const tab = (visibleTabs.includes(params.get('tab') as Tab) ? params.get('tab') : 'overview') as Tab;
   const state = useApi<any>(`/projects/${id}`, [tick]);
   const [confirm, setConfirm] = useState<null | 'approve' | 'start' | 'complete' | 'cancel'>(null);
   const [busy, setBusy] = useState(false);
@@ -80,7 +83,7 @@ export function ProjectPage() {
             </div>
             {!!error && <div style={{ marginBottom: 12 }}><TeamError error={error} /></div>}
             <nav className="tabs" role="tablist">
-              {TABS.map((k) => (
+              {visibleTabs.map((k) => (
                 <button key={k} role="tab" aria-selected={tab === k} className={`tab${tab === k ? ' on' : ''}`} onClick={() => setParams({ tab: k }, { replace: true })}>
                   {t(`project.${k}`)}
                 </button>
@@ -95,6 +98,7 @@ export function ProjectPage() {
             {tab === 'distribution' && <DistributionTab ctx={ctx} />}
             {tab === 'general_notes' && <GeneralNotesTab ctx={ctx} />}
             {tab === 'journey' && <JourneyTab ctx={ctx} />}
+            {tab === 'ratings' && <RatingsTab ctx={ctx} />}
             {confirm && (
               <ConfirmModal
                 message={t(`project.confirm_${confirm}`)}

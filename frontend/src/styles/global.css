@@ -480,3 +480,25 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   .app { display: block; }
   .card { box-shadow: none; }
 }
+
+/* ---------------------------------------------------------------- staff ratings */
+.stars { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.stars-row { display: inline-flex; gap: 1px; }
+.star { position: relative; display: inline-block; color: var(--border-strong); line-height: 0; }
+.star-fill { position: absolute; inset-block: 0; inset-inline-start: 0; overflow: hidden; color: var(--gold); line-height: 0; }
+[dir='rtl'] .star-fill svg { transform: scaleX(-1); }
+.star-fill svg { fill: currentColor; }
+.stars-value { font-weight: 600; font-size: 0.85rem; color: var(--text); }
+.star-input { display: inline-flex; gap: 2px; }
+.star-btn { border: 0; background: none; padding: 2px; cursor: pointer; color: var(--border-strong); line-height: 0; border-radius: 6px; }
+.star-btn.on { color: var(--gold); }
+.star-btn.on svg { fill: currentColor; }
+.star-btn:hover { color: var(--gold); }
+.star-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rating-input-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.rating-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #fffdf9; }
+.rating-card .title { font-weight: 600; margin-bottom: 2px; }
+.rating-criteria { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.85rem; }
+.rating-criteria li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rating-criteria li > span:first-child { color: var(--muted); }
+.rating-comment { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); font-size: 0.9rem; }

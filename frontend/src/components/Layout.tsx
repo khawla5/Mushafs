@@ -54,6 +54,7 @@ export function Layout() {
           {pill('/projects', 'folder', t('nav.projects'))}
           {pill('/dashboard', 'chart', t('nav.dashboard'))}
           {isManagement && pill('/reports', 'report', t('nav.reports'))}
+          {isManagement && pill('/ratings', 'star', t('nav.ratings'))}
           {pill('/notifications', 'bell', t('nav.notifications'), unread)}
           {pill('/profile', 'user', t('nav.profile'))}
           {showAdmin && (

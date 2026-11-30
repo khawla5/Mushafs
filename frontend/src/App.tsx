@@ -14,6 +14,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { PersonRatingsPage, StaffRatingsPage } from './pages/StaffRatingsPage';
 import { UsersPage } from './pages/admin/UsersPage';
 import { SettingsPage } from './pages/admin/SettingsPage';
 import { NoteTypesPage } from './pages/admin/NoteTypesPage';
@@ -48,6 +49,8 @@ export function App() {
           <Route path="reports" element={<RequireRole roles={['admin', 'supervisor', 'production_manager']}><ReportsPage /></RequireRole>} />
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="profile" element={<ProfilePage />} />
+          <Route path="ratings" element={<RequireRole roles={['admin', 'supervisor', 'production_manager']}><StaffRatingsPage /></RequireRole>} />
+          <Route path="ratings/:id" element={<RequireRole roles={['admin', 'supervisor', 'production_manager']}><PersonRatingsPage /></RequireRole>} />
           <Route path="admin/users" element={<RequireRole roles={['admin']}><UsersPage /></RequireRole>} />
           <Route path="admin/settings" element={<RequireRole roles={['admin']}><SettingsPage /></RequireRole>} />
           <Route path="admin/note-types" element={<RequireRole roles={['admin']}><NoteTypesPage /></RequireRole>} />

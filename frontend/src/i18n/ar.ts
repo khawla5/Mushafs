@@ -16,7 +16,7 @@ export const ar: Dict = {
   nav: {
     home: 'أعمالي', projects: 'المشاريع', dashboard: 'لوحة المتابعة', reports: 'التقارير', notifications: 'التنبيهات',
     profile: 'ملفي', users: 'المستخدمون', settings: 'الإعدادات', note_types: 'أنواع الملاحظات', audit: 'سجل التدقيق', logout: 'تسجيل الخروج',
-    admin: 'الإدارة', attendance: 'الحضور',
+    admin: 'الإدارة', attendance: 'الحضور', ratings: 'تقييم الفريق',
   },
   roles: {
     admin: 'إدارة المركز', supervisor: 'المشرف العام', production_manager: 'مدير الإنتاج', mujiz: 'المجيز الرئيس',
@@ -76,7 +76,7 @@ export const ar: Dict = {
   },
   project: {
     overview: 'نظرة عامة', sessions: 'الجلسات', team: 'الفريق', recording: 'التسجيل', quality: 'الجودة والمكساج', final: 'المراجعة النهائية',
-    distribution: 'التوزيع', general_notes: 'ملاحظات عامة', journey: 'الرحلة', approve: 'اعتماد المشروع', start: 'بدء التسجيل',
+    distribution: 'التوزيع', general_notes: 'ملاحظات عامة', journey: 'الرحلة', ratings: 'التقييم', approve: 'اعتماد المشروع', start: 'بدء التسجيل',
     complete: 'تعليم كمكتمل', cancel_project: 'إلغاء المشروع', approved_msg: 'اعتُمد المشروع وأُنشئت {n} جلسة.',
     started_msg: 'بدأ التسجيل وأُبلغ الفريق.', confirm_approve: 'اعتماد هذا المشروع وإنشاء جلساته؟',
     confirm_start: 'بدء المشروع؟ يجب اكتمال الفريق.', confirm_complete: 'تعليم المشروع كمكتمل؟',
@@ -188,6 +188,7 @@ export const ar: Dict = {
       project_awaiting_approval: '«{project}» بانتظار الاعتماد',
       project_approved: 'اعتُمد «{project}»',
       project_started: 'بدأ تسجيل «{project}»',
+      rating_received: 'وصلك تقييم جديد على عملك في «{project}»',
       project_started_quality: 'بدأ «{project}» – ستصلك الجلسة الأولى لفحص جودة التسجيل',
       quality_sample_ready: 'الجلسة {session} جاهزة لتقييم جودة التسجيل',
       quality_not_suitable: 'قُيّمت جودة التسجيل «غير مناسبة» في «{project}»',
@@ -217,7 +218,7 @@ export const ar: Dict = {
     national_id: 'رقم الهوية / الإقامة', iban: 'الآيبان', id_document: 'صورة الهوية (PDF/JPG/PNG)', has_document: 'المستند المحفوظ: {name}',
     no_document: 'لم يُرفع مستند.', change_password: 'تغيير كلمة المرور', current_password: 'كلمة المرور الحالية', new_password: 'كلمة المرور الجديدة',
     preferences: 'التفضيلات', saved: 'حُفظ الملف.', password_changed: 'تم تغيير كلمة المرور.', show: 'إظهار', view_document: 'عرض المستند',
-    attendance: 'حضوري واعتذاراتي',
+    attendance: 'حضوري واعتذاراتي', ratings: 'تقييماتي',
   },
   users: {
     title: 'المستخدمون', new: 'مستخدم جديد', password: 'كلمة المرور الأولية', reset_password: 'إعادة تعيين كلمة المرور', created: 'أُنشئ المستخدم.',
@@ -237,6 +238,23 @@ export const ar: Dict = {
   audit: { title: 'سجل التدقيق', action: 'الإجراء', entity: 'الكيان', user: 'المستخدم', details: 'التفاصيل', time: 'الوقت', ip: 'IP' },
   demo: { title: 'نسخة عرض', text: 'بيانات تجريبية للاطلاع فقط — التغييرات لا تُحفظ.', view_as: 'العرض بصفة' },
   dev: { title: 'وضع المطوّر', text: 'بدّل المستخدم لترى كل دور (للتطوير فقط، والتعديلات تُحفظ).', view_as: 'الدخول بصفة', choose: 'اختر مستخدمًا' },
+  ratings: {
+    title: 'تقييم الفريق', subtitle: 'تقييمات إدارة المركز والمشرف العام ومدير الإنتاج لأداء الفريق في المشاريع.',
+    rate: 'تقييم', edit: 'تعديل تقييمي', delete: 'حذف تقييمي', confirm_delete: 'حذف تقييمك لهذا الشخص؟',
+    average: 'المتوسط', count: 'التقييمات', projects: 'المشاريع', last: 'آخر تقييم', none: 'لا توجد تقييمات بعد.',
+    not_rated: 'لم يُقيَّم بعد', comment: 'ملاحظة (اختيارية)', by: 'بواسطة', saved: 'حُفظ التقييم.', deleted: 'حُذف التقييم.',
+    form_title: 'تقييم {name}', all_scores_required: 'قيّم كل البنود قبل الحفظ.', per_criterion: 'المتوسط لكل بند',
+    history: 'سجل التقييمات', mine_hint: 'تقييمات الإدارة لأدائك في المشاريع.', you: 'أنت', former: 'عضو سابق',
+    view: 'عرض السجل', project: 'المشروع', role: 'الدور', person: 'الاسم',
+    project_hint: 'قيّم كل من عمل في هذا المشروع. يرى الشخص تقييمه بدون اسم المقيِّم.',
+    criteria: {
+      timeliness: 'الالتزام بالمواعيد والمهل', recitation_accuracy: 'دقة التلاوة وضبط الأحكام', voice_performance: 'جودة الصوت والأداء',
+      corrections_response: 'التجاوب مع التصحيحات', decision_speed: 'سرعة البت في الملاحظات', decision_accuracy: 'دقة الأحكام',
+      cooperation: 'التعاون والتواصل', editing_quality: 'جودة المونتاج', corrections_speed: 'سرعة إنجاز التصحيحات',
+      recording_quality: 'الجودة الفنية للتسجيل', note_accuracy: 'دقة الملاحظات', note_clarity: 'وضوح الملاحظات وتوثيقها',
+      mixing_quality: 'جودة المكساج', quality_checks: 'دقة فحوص الجودة',
+    },
+  },
   errors: {
     network_error: 'تعذر الاتصال بالخادم، تحقق من الاتصال.', validation_failed: 'فضلاً راجع الحقول المظللة.',
     forbidden: 'ليست لديك صلاحية لهذا الإجراء.', not_found: 'غير موجود.', unauthorized: 'فضلاً سجّل الدخول.',
@@ -255,5 +273,6 @@ export const ar: Dict = {
     cannot_demote_self: 'لا يمكنك إيقاف حسابك أو تخفيض دورك.', reader_cannot_be_team_member: 'لا يمكن أن يكون القارئ عضوًا في الفريق أيضًا.',
     personal_data_restricted: 'البيانات الشخصية مقيدة.', session_expired: 'انتهت الجلسة، فضلاً سجّل الدخول مجددًا.',
     invalid_credentials: 'البريد أو كلمة المرور غير صحيحة.', demo_read_only: 'هذه نسخة عرض — التغييرات لا تُحفظ.', bad_origin: 'تم حظر الطلب.', internal_error: 'خطأ في الخادم، حاول مجددًا.',
+    cannot_rate_self: 'لا يمكنك تقييم نفسك.', invalid_scores: 'قيّم كل البنود من 1 إلى 5.', not_in_project_role: 'هذا الشخص لم يعمل بهذا الدور في المشروع.', project_not_ratable: 'لا يمكن التقييم قبل اعتماد المشروع أو بعد إلغائه.',
   },
 };
