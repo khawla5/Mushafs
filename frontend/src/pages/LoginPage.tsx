@@ -1,6 +1,5 @@
 import { lazy, Suspense, useState, type FormEvent } from 'react';
 import { DEMO } from '../demo/mode';
-import { Icon } from '../components/Icon';
 import { useI18n } from '../i18n';
 import { useAuth } from '../lib/auth';
 
@@ -31,15 +30,13 @@ export function LoginPage() {
     <div className="login-page">
       {DevRoleBar && <div style={{ alignSelf: 'start', width: '100%' }}><Suspense fallback={null}><DevRoleBar /></Suspense></div>}
       <form className="login-card stack" onSubmit={submit} noValidate>
-        <div className="row-between">
-          <div className="brand">
-            <div className="brand-row">
-              <div className="brand-mark" style={{ background: 'var(--navy)', color: '#f1dcc4' }}><Icon name="book" size={20} /></div>
-              <div className="brand-name">{t('app.name')}</div>
-            </div>
-            <div className="muted" style={{ fontSize: '0.8rem', letterSpacing: '0.05em' }}>{t('app.motto')} — {t('app.tagline')}</div>
-          </div>
+        <div className="login-lang">
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}>{t('common.language')}</button>
+        </div>
+        <div className="login-brand">
+          <img src="/brand/center-logo.png" alt={t('app.center')} />
+          <div className="brand-name">{t('app.name')}</div>
+          <div className="muted" style={{ fontSize: '0.8rem', letterSpacing: '0.05em' }}>{t('app.motto')} — {t('app.tagline')}</div>
         </div>
         <h1>{t('login.title')}</h1>
         {!!error && <div className="alert-box error" role="alert">{errorText(error)}</div>}

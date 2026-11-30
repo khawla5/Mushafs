@@ -37,7 +37,12 @@ export function Layout() {
       {DevRoleBar && <Suspense fallback={null}><DevRoleBar /></Suspense>}
       <header className="topnav" aria-label="navigation">
         <Link to="/" className="brand">
-          <span className="brand-mark"><Icon name="book" size={19} /></span>
+          <img className="brand-logo" src="/brand/center-mark-light.png" alt="" />
+          <span className="brand-center" title={t('app.center')}>
+            <span>{t('app.center_line1')}</span>
+            <span>{t('app.center_line2')}</span>
+          </span>
+          <span className="brand-sep" aria-hidden="true" />
           <span>
             <span className="brand-name" style={{ display: 'block' }}>{t('app.name')}</span>
             <span className="brand-motto">{t('app.motto')}</span>

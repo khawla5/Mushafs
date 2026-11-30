@@ -1,5 +1,5 @@
 export const en = {
-  app: { name: 'Mushafs', tagline: 'Production management for recited mushafs', motto: 'Record · Review · Perfect', quote_source: 'Al-Muzzammil 73:4' },
+  app: { name: 'Mushafs', tagline: 'Production management for recited mushafs', motto: 'Record · Review · Perfect', quote_source: 'Al-Muzzammil 73:4', center: 'Saudi Center for Quranic Recitations and Prophetic Hadith', center_line1: 'Saudi Center for Quranic', center_line2: 'Recitations and Prophetic Hadith' },
   common: {
     save: 'Save', cancel: 'Cancel', close: 'Close', edit: 'Edit', delete: 'Delete', add: 'Add', create: 'Create', confirm: 'Confirm',
     loading: 'Loading…', retry: 'Retry', search: 'Search', none: 'None', all: 'All', yes: 'Yes', no: 'No', back: 'Back',

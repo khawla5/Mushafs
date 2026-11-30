@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 
 export const ar: Dict = {
-  app: { name: 'مصاحف', tagline: 'نظام إدارة إنتاج المصاحف المرتلة', motto: 'تسجيل · مراجعة · إتقان', quote_source: 'سورة المزمل، الآية ٤' },
+  app: { name: 'مصاحف', tagline: 'نظام إدارة إنتاج المصاحف المرتلة', motto: 'تسجيل · مراجعة · إتقان', quote_source: 'سورة المزمل، الآية ٤', center: 'المركز السعودي للتلاوات القرآنية والأحاديث النبوية', center_line1: 'المركز السعودي', center_line2: 'للتلاوات القرآنية والأحاديث النبوية' },
   common: {
     save: 'حفظ', cancel: 'إلغاء', close: 'إغلاق', edit: 'تعديل', delete: 'حذف', add: 'إضافة', create: 'إنشاء', confirm: 'تأكيد',
     loading: 'جارٍ التحميل…', retry: 'إعادة المحاولة', search: 'بحث', none: 'لا يوجد', all: 'الكل', yes: 'نعم', no: 'لا', back: 'رجوع',
