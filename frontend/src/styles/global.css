@@ -7,8 +7,8 @@
    Prophetic Hadith. (Variable names kept from the first theme: "navy" is the primary bronze,
    "gold" the bright gold accent.) */
 :root {
-  --navy: #af8133;          /* primary: deep gold */
-  --navy-700: #b38c55;
+  --navy: #b38c55;          /* primary: deep gold */
+  --navy-700: #af8133;
   --navy-50: #f1debe;
   --gold: #ca9f5a;          /* accent: bright gold */
   --gold-50: #f1debe;
@@ -22,7 +22,7 @@
   --text: #3d3122;
   --muted: #7a6a55;
   --faint: #a89a85;
-  --focus: #af8133;
+  --focus: #b38c55;
 
   --alert-orange: #e07b2a;
   --alert-orange-bg: #fbeedf;
@@ -43,10 +43,10 @@
   --st-corrections: #b38a73;
   --st-ready: #b3a96a;
   --st-mixed: #8e8a46;
-  --st-done: #af8133;
+  --st-done: #b38c55;
 
   /* ring hues */
-  --ring-recording: #af8133;
+  --ring-recording: #b38c55;
   --ring-editing: #ca9f5a;
   --ring-reviews: #b38c55;
   --ring-quality: #a39a5e;
@@ -100,14 +100,14 @@ small, .muted { color: var(--muted); }
   border: 1px solid #f1debe; overflow: hidden;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 12px 30px rgba(175, 129, 51, 0.16);
 }
-.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: #af8133; }
+.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: #b38c55; }
 .brand-row { display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 38px; height: 38px; border-radius: 50%; background: #f1debe; display: grid; place-items: center; color: #af8133; flex: none; }
+.brand-mark { width: 38px; height: 38px; border-radius: 50%; background: #f1debe; display: grid; place-items: center; color: #b38c55; flex: none; }
 .brand-logo { height: 46px; width: auto; flex: none; display: block; }
-.topnav .brand-center { display: flex; flex-direction: column; line-height: 1.35; color: #af8133; font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
+.topnav .brand-center { display: flex; flex-direction: column; line-height: 1.35; color: #b38c55; font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
 .topnav .brand-center span:first-child { font-size: 0.95rem; }
 .topnav .brand-sep { width: 1px; align-self: stretch; margin: 6px 6px; background: #f1debe; }
-.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; color: #af8133; }
+.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.1; color: #b38c55; }
 .topnav .brand { order: 1; flex: 1; flex-direction: row; align-items: center; gap: 10px; padding-inline: 6px 10px; text-decoration: none; }
 .topnav .brand:hover { text-decoration: none; }
 .topnav .brand-motto { font-size: 0.72rem; color: #b38c55; letter-spacing: 0.05em; white-space: nowrap; }
@@ -139,19 +139,19 @@ small, .muted { color: var(--muted); }
 
 .nav-actions { order: 2; display: flex; align-items: center; gap: 6px; flex: none; }
 .round-btn {
-  position: relative; width: 42px; height: 42px; border-radius: 50%; display: inline-grid; place-items: center; color: #af8133;
+  position: relative; width: 42px; height: 42px; border-radius: 50%; display: inline-grid; place-items: center; color: #b38c55;
   background: #f0e8db; border: 1px solid #f1debe; cursor: pointer;
 }
-.round-btn:hover { background: #f1debe; color: #af8133; text-decoration: none; }
-.round-btn.active { color: #fff; background: #af8133; border-color: #af8133; }
+.round-btn:hover { background: #f1debe; color: #b38c55; text-decoration: none; }
+.round-btn.active { color: #fff; background: #b38c55; border-color: #b38c55; }
 .round-btn .badge-count { position: absolute; top: -3px; inset-inline-end: -3px; font-size: 0.68rem; }
-.user-chip { display: inline-flex; align-items: center; gap: 9px; padding: 4px 14px 4px 4px; border-radius: 999px; color: #af8133;
+.user-chip { display: inline-flex; align-items: center; gap: 9px; padding: 4px 14px 4px 4px; border-radius: 999px; color: #b38c55;
   background: #f0e8db; border: 1px solid #f1debe; }
 [dir='rtl'] .user-chip { padding: 4px 4px 4px 14px; }
 .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.9rem;
-  background: #af8133; color: #fff; flex: none; }
+  background: #b38c55; color: #fff; flex: none; }
 .user-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-.user-text strong { font-size: 0.88rem; color: #af8133; font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-text strong { font-size: 0.88rem; color: #b38c55; font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .user-text small { font-size: 0.72rem; color: #b38c55; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* list-style buttons (e.g. the report picker) */
@@ -182,14 +182,14 @@ small, .muted { color: var(--muted); }
 .page-head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;
   padding: 16px 20px; border-radius: var(--radius); background: rgba(240, 232, 219, 0.85);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid rgba(255,255,255,0.5);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid rgba(255,255,255,0.5); border-inline-start: 5px solid #b38c55;
 }
 .page-head h1 { margin: 0; }
 .crumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
 
 /* ---------------------------------------------------------------- surfaces */
 .card {
-  background: var(--surface); border: 1px solid rgba(255,255,255,0.6); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
+  background: var(--surface); border: 1px solid rgba(255,255,255,0.6); border-top: 4px solid #b38c55; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
   backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
 }
 .card-head h2, .card h2 { font-family: var(--font-display); font-weight: 600; }
@@ -315,10 +315,11 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 
 /* ---------------------------------------------------------------- tabs */
 .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 18px; overflow-x: auto; scrollbar-width: thin; }
-.tab { padding: 10px 14px; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
-.tab:hover { color: var(--text); }
-.tab.on { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
-.tabs { background: rgba(240, 232, 219, 0.85); backdrop-filter: var(--glass-blur); border-radius: 14px 14px 0 0; padding: 0 8px; }
+.tab { padding: 8px 16px; border: 1px solid transparent; border-radius: 999px; background: none; font: inherit; color: #f0e8db; cursor: pointer; white-space: nowrap; }
+.tab:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+.tab.on { color: #fff; background: #af8133; border-color: rgba(255, 255, 255, 0.35); font-weight: 600; box-shadow: 0 3px 10px rgba(90, 64, 24, 0.3); }
+/* section tabs: the same gold strip as the top bar */
+.tabs { background: #b38c55; border-bottom: 0; border-radius: 16px; padding: 6px 8px; gap: 4px; align-items: center; }
 
 /* ---------------------------------------------------------------- feedback */
 .alert-box { padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; border: 1px solid; }
@@ -369,7 +370,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .today-upcoming .item { padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
 
 /* ---------------------------------------------------------------- audio player */
-.player { background: linear-gradient(135deg, #ca9f5a, #af8133); color: #fff; border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
+.player { background: linear-gradient(135deg, #ca9f5a, #b38c55); color: #fff; border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
 .player-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .player .btn { background: rgba(255,255,255,0.12); border-color: transparent; color: #fff; }
 .player .btn:hover:not(:disabled) { background: rgba(255,255,255,0.22); }

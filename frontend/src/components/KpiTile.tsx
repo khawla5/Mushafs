@@ -3,7 +3,7 @@ import { Icon } from './Icon';
 
 const PALETTES = {
   sand: ['#f8f3ed', '#f1debe', '#ca9f5a'],
-  terracotta: ['#f1debe', '#bf9352', '#af8133'],
+  terracotta: ['#f1debe', '#bf9352', '#b38c55'],
   sage: ['#f0e8db', '#ca9f5a', '#b38c55'],
   mist: ['#f8f3ed', '#f0e8db', '#b38c55'],
 } as const;
