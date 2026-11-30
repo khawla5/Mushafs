@@ -40,7 +40,7 @@ export function RatingCard({ r, showProject, actions }: { r: RatingRow; showProj
           <li key={k}><span>{t(`ratings.criteria.${k}`)}</span><Stars value={v} size={13} showValue={false} /></li>
         ))}
       </ul>
-      {r.comment && <p className="rating-comment">{r.comment}</p>}
+      {r.comment && <div className="rating-comment"><div className="rating-comment-label">{t('ratings.comment')}</div>{r.comment}</div>}
       {actions && <div className="row" style={{ marginTop: 8 }}>{actions}</div>}
     </div>
   );
@@ -112,7 +112,7 @@ export function RatingForm({
         ))}
         {!complete && <div className="faint" style={{ fontSize: '0.85rem' }}>{t('ratings.all_scores_required')}</div>}
         <Field label={t('ratings.comment')}>
-          <textarea className="input" rows={3} maxLength={2000} value={comment} onChange={(e) => setComment(e.target.value)} />
+          <textarea className="input" rows={5} maxLength={2000} placeholder={t('ratings.comment_placeholder')} value={comment} onChange={(e) => setComment(e.target.value)} />
         </Field>
         {!!error && <ErrorBox error={error} />}
       </div>

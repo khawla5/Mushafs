@@ -240,7 +240,7 @@ export const en = {
     title: 'Staff ratings', subtitle: 'Ratings by center management, the general supervisor and the production manager of the team’s work on projects.',
     rate: 'Rate', edit: 'Edit my rating', delete: 'Delete my rating', confirm_delete: 'Delete your rating of this person?',
     average: 'Average', count: 'Ratings', projects: 'Projects', last: 'Last rated', none: 'No ratings yet.',
-    not_rated: 'Not rated yet', comment: 'Comment (optional)', by: 'By', saved: 'Rating saved.', deleted: 'Rating deleted.',
+    not_rated: 'Not rated yet', comment: 'General notes', comment_placeholder: 'General notes on this person’s work on the project (optional)', by: 'By', saved: 'Rating saved.', deleted: 'Rating deleted.',
     form_title: 'Rate {name}', all_scores_required: 'Rate every criterion before saving.', per_criterion: 'Average per criterion',
     history: 'Rating history', mine_hint: 'Management’s ratings of your work on projects.', you: 'You', former: 'Former member',
     view: 'View history', project: 'Project', role: 'Role', person: 'Name',

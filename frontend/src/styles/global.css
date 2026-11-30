@@ -501,4 +501,5 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .rating-criteria { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.85rem; }
 .rating-criteria li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .rating-criteria li > span:first-child { color: var(--muted); }
-.rating-comment { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); font-size: 0.9rem; }
+.rating-comment-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.rating-comment { white-space: pre-wrap; margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); font-size: 0.9rem; }
