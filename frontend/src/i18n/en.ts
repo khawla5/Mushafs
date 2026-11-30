@@ -234,7 +234,7 @@ export const en = {
   },
   note_types: { title: 'Note types', code: 'Code', name_ar: 'Arabic name', name_en: 'English name', severity: 'Severity', clear_error: 'Clear error', technical: 'Technical', order: 'Order', new: 'New note type' },
   audit: { title: 'Audit log', action: 'Action', entity: 'Entity', user: 'User', details: 'Details', time: 'Time', ip: 'IP' },
-  demo: { title: 'Demo', text: 'Fictional data for preview only — changes are not saved.', view_as: 'View as' },
+  demo: { title: 'Trial', text: 'Fictional data — your changes are saved in this browser only. Switch roles to follow the whole workflow.', view_as: 'Role', reset: 'Reset data', reset_confirm: 'Reset all trial data to the start? Your changes in this browser will be lost.' },
   dev: { title: 'Developer mode', text: 'Switch user to see each role (development only, changes are saved).', view_as: 'Sign in as', choose: 'Choose a user' },
   ratings: {
     title: 'Staff ratings', subtitle: 'Ratings by center management, the general supervisor and the production manager of the team’s work on projects.',

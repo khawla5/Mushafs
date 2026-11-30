@@ -46,15 +46,17 @@ export const userById = (id: number) => users.find((x) => x.id === id)!;
 export const nameOf = (id: number | null | undefined) => (id ? userById(id)?.full_name ?? '—' : '—');
 
 /** Roles you can switch between in the demo bar (persona = a demo user). */
-export const personas: { key: string; userId: number }[] = [
-  { key: 'production_manager', userId: 3 },
-  { key: 'admin', userId: 1 },
-  { key: 'supervisor', userId: 2 },
-  { key: 'mujiz', userId: 4 },
-  { key: 'technician', userId: 5 },
-  { key: 'reader', userId: 6 },
-  { key: 'reviewer', userId: 7 },
-  { key: 'mixing_lead', userId: 10 },
+export const personas: { key: string; userId: number; label: string }[] = [
+  { key: 'production_manager', userId: 3, label: 'roles.production_manager' },
+  { key: 'admin', userId: 1, label: 'roles.admin' },
+  { key: 'supervisor', userId: 2, label: 'roles.supervisor' },
+  { key: 'mujiz', userId: 4, label: 'roles.mujiz' },
+  { key: 'technician', userId: 5, label: 'roles.technician' },
+  { key: 'reader', userId: 6, label: 'roles.reader' },
+  { key: 'reviewer', userId: 7, label: 'team_roles.reviewer1' },
+  { key: 'reviewer2', userId: 8, label: 'team_roles.reviewer2' },
+  { key: 'reviewer3', userId: 9, label: 'team_roles.final_reviewer' },
+  { key: 'mixing_lead', userId: 10, label: 'roles.mixing_lead' },
 ];
 
 // ------------------------------------------------------------------ note types & settings

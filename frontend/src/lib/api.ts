@@ -1,5 +1,5 @@
 /** Thin fetch wrapper for the Mushafs REST API (JSON, cookie session, typed errors). */
-import { DEMO, DEMO_AUDIO } from '../demo/mode';
+import { DEMO, DEMO_AUDIO, demoAudio } from '../demo/mode';
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public details?: unknown) {
@@ -15,18 +15,18 @@ async function demoCall<T>(method: string, url: string, body?: unknown): Promise
   try {
     return (await demoRequest(method, url, body)) as T;
   } catch (err) {
-    if (err instanceof DemoError) throw new ApiError(err.status, err.code, err.code);
+    if (err instanceof DemoError) throw new ApiError(err.status, err.code, err.code, err.details);
     throw err;
   }
 }
 
-/** URL the audio player streams for a version (demo: one bundled sample recording). */
+/** URL the audio player streams for a version (demo: the file uploaded in this tab, else one bundled sample). */
 export function streamUrl(versionId: number, original = false) {
-  return DEMO ? DEMO_AUDIO : `/api/versions/${versionId}/stream${original ? '?quality=original' : ''}`;
+  return DEMO ? demoAudio.get(versionId) ?? DEMO_AUDIO : `/api/versions/${versionId}/stream${original ? '?quality=original' : ''}`;
 }
 
 export function downloadUrl(versionId: number) {
-  return DEMO ? DEMO_AUDIO : `/api/versions/${versionId}/download`;
+  return DEMO ? demoAudio.get(versionId) ?? DEMO_AUDIO : `/api/versions/${versionId}/download`;
 }
 
 async function request<T = Json>(method: string, url: string, body?: unknown, opts: { signal?: AbortSignal } = {}): Promise<T> {
@@ -66,7 +66,13 @@ export const api = {
 
 /** Upload with progress (fetch has no upload progress, so use XHR). */
 export function uploadWithProgress(url: string, form: FormData, onProgress: (pct: number) => void): Promise<Json> {
-  if (DEMO) return Promise.reject(new ApiError(403, 'demo_read_only', 'demo_read_only'));
+  if (DEMO) {
+    // Demo: the file stays in this browser; show a short progress bar, then let the demo engine handle it
+    return (async () => {
+      for (const pct of [20, 55, 85, 100]) { onProgress(pct); await new Promise((r) => setTimeout(r, 120)); }
+      return demoCall<Json>('POST', url, form);
+    })();
+  }
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `/api${url}`);
