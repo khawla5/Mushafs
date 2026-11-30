@@ -37,7 +37,7 @@ export function Layout() {
       {DevRoleBar && <Suspense fallback={null}><DevRoleBar /></Suspense>}
       <header className="topnav" aria-label="navigation">
         <Link to="/" className="brand">
-          <img className="brand-logo" src="/brand/center-mark.png" alt="" />
+          <img className="brand-logo" src="/brand/center-mark-light.png" alt="" />
           <span className="brand-center" title={t('app.center')}>
             <span>{t('app.center_line1')}</span>
             <span>{t('app.center_line2')}</span>
